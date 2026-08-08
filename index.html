@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fresh, customizable pizza in Saint Lucia. Build your pizza and order online.">
+  <meta name="theme-color" content="#b92820">
+  <title>Pizza Yard | Fresh Pizza. Made Your Way.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="home">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Pizza Yard home">
+        <span class="brand-mark">🍕</span>
+        <span>Pizza Yard</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#builder">Build Your Pizza</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <p class="eyebrow">Freshly made in Saint Lucia</p>
+        <h1>Fresh Pizza.<br><span>Made Your Way.</span> 🍕</h1>
+        <p class="hero-copy">Fresh 12&quot; pizzas made your way. Choose your toppings, select your quantity, and send your order online.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-large" href="#builder">Order Now</a>
+          <a class="phone-link" href="tel:7121777">📞 7121777</a>
+        </div>
+      </div>
+      <div class="hero-badge" aria-hidden="true">
+        <strong>$20</strong>
+        <span>12&quot; pizza<br>1 topping</span>
+      </div>
+    </section>
+
+    <section class="section section-light" id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Our favourites</p>
+          <h2>Pick a classic, or make it yours.</h2>
+          <p>Start with one of our favourites, then customize it in the pizza builder.</p>
+        </div>
+        <div class="pizza-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <section class="section builder-section" id="builder">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Build your order</p>
+          <h2>Your pizza, your rules.</h2>
+          <p>A 12&quot; pizza with 1 topping is <strong>$20</strong>. Choose 2 toppings for <strong>$25</strong>. Every topping after the first 2 adds <strong>$3.00</strong>.</p>
+        </div>
+
+        <div class="builder-layout">
+          <form class="builder-card" id="orderForm" novalidate>
+            <div class="step">
+              <div class="step-title"><span>01</span><h3>12&quot; Pizza</h3></div>
+              <div class="choice-grid size-grid" id="sizeOptions"></div>
+              <p class="helper">All pizzas are 12&quot;.</p>
+            </div>
+
+            <div class="step">
+              <div class="step-title"><span>02</span><h3>Choose your base</h3></div>
+              <div class="choice-grid base-grid" id="baseOptions"></div>
+            </div>
+
+            <div class="step">
+              <div class="step-title"><span>03</span><h3>Choose your toppings</h3></div>
+              <p class="helper">1 topping = $20 · 2 toppings = $25 · Each topping after the first 2 = +$3.</p>
+
+              <div class="topping-group">
+                <h4>🥩 Meat</h4>
+                <div class="topping-grid" id="meatOptions"></div>
+              </div>
+              <div class="topping-group">
+                <h4>🥬 Vegetables</h4>
+                <div class="topping-grid" id="vegetableOptions"></div>
+              </div>
+              
+            </div>
+
+            <div class="step">
+              <div class="step-title"><span>04</span><h3>Quantity</h3></div>
+              <div class="quantity-control">
+                <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+                <output id="qtyValue" aria-live="polite">1</output>
+                <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+
+            <div class="step customer-step">
+              <div class="step-title"><span>05</span><h3>Your details</h3></div>
+              <p class="helper">Required fields are marked with <span class="required">*</span>.</p>
+
+              <div class="form-grid">
+                <label>Full name <span class="required">*</span>
+                  <input type="text" name="customer_name" id="customerName" autocomplete="name" required maxlength="100" placeholder="Your full name">
+                </label>
+                <label>Phone number <span class="required">*</span>
+                  <input type="tel" name="customer_phone" id="customerPhone" autocomplete="tel" required maxlength="30" placeholder="e.g. 712 1777">
+                </label>
+                <label>Email address <span class="required">*</span>
+                  <input type="email" name="customer_email" id="customerEmail" autocomplete="email" required maxlength="150" placeholder="you@example.com">
+                </label>
+              </div>
+
+              <fieldset class="fulfillment">
+                <legend>How would you like your pizza? <span class="required">*</span></legend>
+                <div class="radio-row">
+                  <label class="radio-card">
+                    <input type="radio" name="fulfillment" value="Pickup" checked>
+                    <span>🏪 <strong>Pickup</strong><small>Collect your order</small></span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="fulfillment" value="Delivery">
+                    <span>🛵 <strong>Delivery</strong><small>Bring it to you</small></span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <label id="addressWrap" class="address-wrap hidden">Delivery address <span class="required">*</span>
+                <textarea name="delivery_address" id="deliveryAddress" rows="3" maxlength="300" placeholder="Area, street, landmark, etc."></textarea>
+              </label>
+
+              <label>Additional instructions
+                <textarea name="instructions" id="instructions" rows="3" maxlength="500" placeholder="No onions, extra crispy, landmark, etc."></textarea>
+              </label>
+
+              <!-- Human-readable order details are generated by JavaScript before submission. -->
+              <input type="hidden" name="order_details" id="orderDetails">
+              <input type="hidden" name="base_price" id="hiddenBasePrice">
+              <input type="hidden" name="included_toppings" id="hiddenIncludedToppings">
+              <input type="hidden" name="extra_toppings" id="hiddenExtraToppings">
+              <input type="hidden" name="extra_topping_cost" id="hiddenExtraCost">
+              <input type="hidden" name="quantity" id="hiddenQuantity">
+              <input type="hidden" name="total" id="hiddenTotal">
+              <input type="hidden" name="delivery_fee" id="hiddenDeliveryFee">
+              <input type="hidden" name="_subject" value="NEW PIZZA ORDER 🍕">
+
+              <div class="form-message" id="formMessage" role="alert" aria-live="polite"></div>
+              <button class="btn btn-primary submit-btn" id="submitBtn" type="submit">
+                <span class="btn-label">Place Order</span>
+                <span class="btn-loading" aria-hidden="true">Sending order…</span>
+              </button>
+            </div>
+          </form>
+
+          <aside class="summary-card" aria-label="Live order summary">
+            <div class="summary-top">
+              <p class="eyebrow">Your order</p>
+              <div class="pizza-preview" aria-hidden="true">🍕</div>
+            </div>
+            <h3 id="summaryPizzaName">12" Pizza</h3>
+            <p class="summary-base" id="summaryBase">Classic Tomato</p>
+            <div class="selected-toppings" id="summaryToppings"><span class="empty-summary">Choose your toppings</span></div>
+            <div class="summary-lines">
+              <div><span>Base Price</span><strong id="summaryBasePrice">$20.00</strong></div>
+              <div><span>Included Toppings</span><strong>2</strong></div>
+              <div><span>Extra Toppings</span><strong id="summaryExtraCount">0</strong></div>
+              <div><span>Extra Topping Cost</span><strong id="summaryExtraCost">$0.00</strong></div>
+              <div><span>Quantity</span><strong id="summaryQuantity">1</strong></div>
+            </div>
+            <div class="summary-total"><span>TOTAL</span><strong id="summaryTotal">$25.00</strong></div>
+            <p class="summary-note">1 topping $20 · 2 toppings $25 · Delivery available for 3+ boxes</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how-section" id="how-it-works">
+      <div class="container">
+        <div class="section-heading centered">
+          <p class="eyebrow">Simple from start to finish</p>
+          <h2>How it works</h2>
+        </div>
+        <div class="steps-grid">
+          <article><span>01</span><div>🍕</div><h3>Build it</h3><p>Choose your size, base, and favourite toppings.</p></article>
+          <article><span>02</span><div>📝</div><h3>Tell us where</h3><p>Enter your contact details and choose pickup or delivery.</p></article>
+          <article><span>03</span><div>🔥</div><h3>We make it</h3><p>Your order is sent to us automatically for confirmation.</p></article>
+          <article><span>04</span><div>😋</div><h3>Enjoy</h3><p>We’ll contact you shortly to confirm the details.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container contact-inner">
+        <div>
+          <p class="eyebrow">Questions?</p>
+          <h2>Let’s get your pizza right.</h2>
+          <p>Ti Rocher, Castries, Saint Lucia.<br>Delivery is available for orders of 3 boxes and up for a $5 fee.</p>
+        </div>
+        <div class="contact-phones"><a class="btn btn-light btn-large" href="tel:7121777">📞 7121777</a><a class="phone-alt" href="tel:4603191">4603191</a><a class="phone-alt" href="tel:5187562">5187562</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Pizza Yard · Saint Lucia</p>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="confirmationModal" hidden>
+    <div class="confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="confirmationTitle">
+      <div class="success-icon">✓</div>
+      <p class="eyebrow">Order received</p>
+      <h2 id="confirmationTitle">ORDER RECEIVED! 🍕</h2>
+      <p>Thanks for your order! We’ve received your request and will contact you shortly to confirm the details.</p>
+      <div class="confirmed-total">Total <strong id="confirmedTotal">$0.00</strong></div>
+      <button class="btn btn-primary" id="anotherOrder" type="button">Place Another Order</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
